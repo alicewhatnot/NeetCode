@@ -1,0 +1,45 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+
+        ListNode node1 = list1;
+        ListNode node2 = list2;
+        ListNode node;
+        
+        if (node1 == null && node2 == null) { return null; }
+
+        if (node2 == null || ( node1 != null && node1.val < node2.val)) {
+            node = node1;
+            node1 = node1.next;
+        } else {
+            node = node2;
+            node2 = node2.next;
+        }
+
+        ListNode head = node;
+
+        while (node1 != null || node2 != null) {
+            if (node2 == null || ( node1 != null && node1.val < node2.val)) {
+                node.next = node1;
+                node1 = node1.next;
+                node = node.next;
+            } else {
+                node.next = node2;
+                node2 = node2.next;
+                node = node.next;
+            }
+        }
+
+        return head;
+    }
+}
